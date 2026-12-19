@@ -8,10 +8,11 @@ on:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    runs-on: worker
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
+        if: ${{ runner.environment != 'self-hosted' }}
         with:
           php-version: '8.1'
       - run: composer install
